@@ -1,4 +1,4 @@
-package com.teamabnormals.gallery.core.other;
+package com.teamabnormals.gallery.client.renderer.item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Transformation;
@@ -60,8 +60,8 @@ public class DynamicPaintingItemRenderer extends BlockEntityWithoutLevelRenderer
 		ModelManager modelManager = itemRenderer.getItemModelShaper().getModelManager();
 
 		ResourceLocation paintingLocation = stack.getItemHolder().getKey().location();
-		WrappedGeneratedItemModel wrapped = (WrappedGeneratedItemModel) modelManager.getModel(ModelResourceLocation.inventory(paintingLocation));
-		BakedModel model = getVariant(stack).map(variant -> VARIANT_MODELS.computeIfAbsent(variant, key -> createPaintingModel(key, wrapped.getOriginal()))).orElse(wrapped.getOriginal());
+		BakedModel original = ((WrappedGeneratedItemModel) modelManager.getModel(ModelResourceLocation.inventory(paintingLocation))).getOriginal();
+		BakedModel model = getVariant(stack).map(variant -> VARIANT_MODELS.computeIfAbsent(variant, key -> createPaintingModel(key, original))).orElse(original);
 		itemRenderer.render(stack, ItemDisplayContext.FIXED, true, poseStack, buffer, packedLight, packedOverlay, model);
 
 		poseStack.popPose();
