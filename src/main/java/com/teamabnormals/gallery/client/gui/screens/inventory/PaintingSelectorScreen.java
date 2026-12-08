@@ -171,6 +171,16 @@ public class PaintingSelectorScreen extends AbstractContainerScreen<PaintingSele
 			int width = variant.width() * 16;
 			int height = variant.height() * 16;
 
+			int widthOffset = 0;
+			if (variant.width() <= 32) {
+				widthOffset = 16;
+			}
+
+			int heightOffset = 0;
+			if (variant.height() <= 48) {
+				heightOffset = 16;
+			}
+
 			float scale = (float) width / (float) height;
 			if (width > 64 && width >= height) {
 				width = 64;
@@ -180,7 +190,7 @@ public class PaintingSelectorScreen extends AbstractContainerScreen<PaintingSele
 				width = (int) (height * scale);
 			}
 
-			gui.blit(i + 13, j + 19, 0, width, height, Minecraft.getInstance().getPaintingTextures().get(variant));
+			gui.blit(i + 13 + widthOffset, j + 19 + heightOffset, 0, width, height, Minecraft.getInstance().getPaintingTextures().get(variant));
 		}
 		this.searchBox.render(gui, p_282940_, p_282328_, p_282453_);
 	}
