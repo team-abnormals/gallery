@@ -42,11 +42,11 @@ import java.util.*;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = Gallery.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
-public class DynamicPaintingItemRenderer extends BlockEntityWithoutLevelRenderer implements IClientItemExtensions {
+public class PaintingItemRenderer extends BlockEntityWithoutLevelRenderer implements IClientItemExtensions {
 	private static final Map<ResourceLocation, BakedModel> VARIANT_MODELS = new HashMap<>();
-	public static final DynamicPaintingItemRenderer INSTANCE = new DynamicPaintingItemRenderer();
+	public static final PaintingItemRenderer INSTANCE = new PaintingItemRenderer();
 
-	public DynamicPaintingItemRenderer() {
+	public PaintingItemRenderer() {
 		super(null, null);
 	}
 
