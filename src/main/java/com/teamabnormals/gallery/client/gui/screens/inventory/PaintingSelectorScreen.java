@@ -172,12 +172,12 @@ public class PaintingSelectorScreen extends AbstractContainerScreen<PaintingSele
 			int height = variant.height() * 16;
 
 			int widthOffset = 0;
-			if (variant.width() <= 32) {
+			if (width <= 32) {
 				widthOffset = 16;
 			}
 
 			int heightOffset = 0;
-			if (variant.height() <= 48) {
+			if (height <= 48) {
 				heightOffset = 16;
 			}
 
